@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-gift-bot
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+      - ./bot.db:/app/bot.db
+      - ./gift.pdf:/app/gift.pdf
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - CHANNEL_USERNAME=${CHANNEL_USERNAME}
+      - ADMINS=${ADMINS}
+    env_file:
+      - .env
